@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      :root {
+        --bg: #0b1120;
+        --card: #131c31;
+        --card-border: #22304d;
+        --text: #f8fafc;
+        --muted: #94a3b8;
+        --accent: #2563eb;
+        --accent-hover: #1d4ed8;
+        --pill-bg: #090e1a;
+        --pill-active: #1e3a8a;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        padding: 12px;
+        width: 330px;
+        font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+        background: radial-gradient(circle at top right, #172554 0%, var(--bg) 60%);
+        color: var(--text);
+        font-size: 13px;
+      }
+      .header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding-bottom: 10px;
+        margin-bottom: 10px;
+        border-bottom: 1px solid var(--card-border);
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .brand-logo {
+        width: 34px;
+        height: 34px;
+        border-radius: 9px;
+        background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 800;
+        font-size: 14px;
+        color: #fff;
+        letter-spacing: 0.5px;
+        box-shadow: 0 2px 8px rgba(37, 99, 235, 0.35);
+      }
+      .brand-title {
+        font-size: 15px;
+        font-weight: 700;
+        letter-spacing: 0.2px;
+      }
+      .brand-sub {
+        font-size: 11px;
+        color: var(--muted);
+        margin-top: 1px;
+      }
+      .badge {
+        font-size: 11px;
+        font-weight: 600;
+        padding: 3px 8px;
+        border-radius: 999px;
+        background: #172554;
+        color: #60a5fa;
+        border: 1px solid #1e40af;
+      }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--card-border);
+        border-radius: 12px;
+        padding: 10px 12px;
+        margin-bottom: 10px;
+      }
+      .row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+      .row + .row {
+        margin-top: 9px;
+        padding-top: 9px;
+        border-top: 1px dashed #22304d;
+      }
+      .label-title {
+        font-weight: 600;
+        font-size: 13px;
+      }
+      .label-sub {
+        font-size: 11px;
+        color: var(--muted);
+        margin-top: 2px;
+      }
+      .switch {
+        position: relative;
+        width: 40px;
+        height: 22px;
+        flex-shrink: 0;
+      }
+      .switch input { opacity: 0; width: 0; height: 0; }
+      .slider {
+        position: absolute;
+        inset: 0;
+        background: #273552;
+        border-radius: 999px;
+        cursor: pointer;
+        transition: 0.2s;
+      }
+      .slider::before {
+        content: "";
+        position: absolute;
+        height: 16px;
+        width: 16px;
+        left: 3px;
+        bottom: 3px;
+        background: #fff;
+        border-radius: 50%;
+        transition: 0.2s;
+      }
+      .switch input:checked + .slider { background: var(--accent); }
+      .switch input:checked + .slider::before { transform: translateX(18px); }
+      select {
+        background: var(--pill-bg);
+        color: var(--text);
+        border: 1px solid var(--card-border);
+        border-radius: 8px;
+        padding: 4px 8px;
+        font-size: 12px;
+        outline: none;
+      }
+      .section-title {
+        font-size: 10.5px;
+        font-weight: 700;
+        letter-spacing: 0.6px;
+        color: var(--muted);
+        margin-bottom: 6px;
+        text-transform: uppercase;
+      }
+      .segmented {
+        display: grid;
+        grid-auto-flow: column;
+        grid-auto-columns: 1fr;
+        background: var(--pill-bg);
+        border: 1px solid var(--card-border);
+        border-radius: 9px;
+        padding: 3px;
+        gap: 3px;
+      }
+      .segmented button {
+        border: 0;
+        background: transparent;
+        color: var(--muted);
+        padding: 6px 4px;
+        border-radius: 7px;
+        font-size: 12px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: 0.15s;
+      }
+      .segmented button.active {
+        background: var(--pill-active);
+        color: #fff;
+        font-weight: 600;
+      }
+      .group + .group { margin-top: 10px; }
+      .status-box {
+        font-size: 12px;
+        color: var(--muted);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+      }
+      .status-box strong { color: #60a5fa; }
+      .status-box.err { color: #f87171; }
+      .btn-primary {
+        width: 100%;
+        border: 0;
+        border-radius: 10px;
+        padding: 10px 12px;
+        background: var(--accent);
+        color: #fff;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        transition: background 0.15s;
+      }
+      .btn-primary:hover { background: var(--accent-hover); }
+      .btn-primary:active { transform: scale(0.99); }
+    </style>
+  </head>
+  <body>
+    <div class="header">
+      <div class="brand">
+        <div class="brand-logo">HB</div>
+        <div>
+          <div class="brand-title">AutoCaptcha</div>
+          <div class="brand-sub">Hồ Bửu ERP · Offline OCR</div>
+        </div>
+      </div>
+      <span class="badge">v1.0.0</span>
+    </div>
+
+    <div class="card">
+      <div class="row">
+        <div>
+          <div class="label-title" id="enabledLabel">Đang bật</div>
+          <div class="label-sub">Tự đọc & điền captcha</div>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="enabled" />
+          <span class="slider"></span>
+        </label>
+      </div>
+      <div class="row" id="siteRow" style="display:none;">
+        <div>
+          <div class="label-title">Trên trang <span id="siteHost"></span></div>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="siteEnabled" />
+          <span class="slider"></span>
+        </label>
+      </div>
+      <div class="row" id="siteCaseRow" style="display:none;">
+        <div class="label-sub" style="font-size:12px;color:var(--text);">Chữ hoa/thường trên trang này</div>
+        <select id="siteCase">
+          <option value="">Theo cài đặt chung</option>
+          <option value="keep">Tự động</option>
+          <option value="upper">HOA</option>
+          <option value="lower">thường</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="group">
+        <div class="section-title">Loại ký tự</div>
+        <div class="segmented" id="charsetGroup">
+          <button data-val="alnum">Chữ + số</button>
+          <button data-val="digits">Số</button>
+          <button data-val="letters">Chữ</button>
+          <button data-val="all">Tất cả</button>
+        </div>
+      </div>
+      <div class="group">
+        <div class="section-title">Chữ hoa / thường</div>
+        <div class="segmented" id="caseGroup">
+          <button data-val="keep">Tự động</button>
+          <button data-val="upper">HOA</button>
+          <button data-val="lower">thường</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="status-box" id="statusBox">
+        <span id="lastInfo">Chưa đọc captcha nào.</span>
+        <span id="countInfo"></span>
+      </div>
+    </div>
+
+    <button class="btn-primary" id="scanNow">↻ Đọc lại captcha trên trang này</button>
+
+    <script src="popup.js"></script>
+  </body>
+</html>
