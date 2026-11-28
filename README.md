@@ -1,4 +1,4 @@
-# AutoCaptcha (Hobuu ERP)
+# AutoCaptcha
 
 Chrome Extension tự động đọc và điền mã captcha ảnh hoàn toàn **offline trên máy** bằng ONNX Runtime WebAssembly và model `ddddocr` (MIT License).
 

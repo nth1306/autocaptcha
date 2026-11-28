@@ -1,5 +1,5 @@
 (() => {
-  const prev = window.__hobuuCaptchaClient;
+  const prev = window.__autoCaptchaClient;
   if (prev && prev.alive()) return;
   if (prev) {
     try { prev.stop(); } catch {}
@@ -9,7 +9,7 @@
     alive: () => Boolean(chrome.runtime && chrome.runtime.id),
     stop: () => {}
   };
-  window.__hobuuCaptchaClient = self;
+  window.__autoCaptchaClient = self;
 
   const STRONG_INPUT_RE = /captch|capcha|cvalue|kaptcha|checkcode|validatecode|validcode|vcode|imgcode|imagecode|securitycode|seccode|yzm|verifycode|verify_code|authcode/i;
   const WEAK_INPUT_RE = /verif|xac.?nhan|xác.?nhận|xac.?thuc|xác.?thực|kiem.?tra|kiểm.?tra|bao.?mat|bảo.?mật|security.?code|ma.?xn|mã.?xn/i;
@@ -272,7 +272,7 @@
       return;
     }
     if (!force && st.sig === sig) return;
-    if (!force && input.value && input.value !== input.dataset.hobuuCaptchaFilled) return;
+    if (!force && input.value && input.value !== input.dataset.autoCaptchaFilled) return;
 
     st.busy = true;
     st.pending = false;
@@ -289,16 +289,16 @@
           else if (tt === "lowercase") text = text.toLowerCase();
         } catch {}
         if (st.sig) {
-          input.dataset.hobuuCaptchaFilled = text;
+          input.dataset.autoCaptchaFilled = text;
           setInputValue(input, text);
           flashOutline(input, true);
         }
       } else {
         flashOutline(input, false);
-        if (res && res.error) console.warn("[HobuuCaptcha]", res.error);
+        if (res && res.error) console.warn("[AutoCaptcha]", res.error);
       }
     } catch (e) {
-      console.warn("[HobuuCaptcha]", e);
+      console.warn("[AutoCaptcha]", e);
     } finally {
       st.busy = false;
     }
